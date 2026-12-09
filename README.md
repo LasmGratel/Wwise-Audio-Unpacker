@@ -8,10 +8,12 @@ File structure:
 * Wwise-Audio-Unpacker
   * Result (Unpacked OGGs or WEMs)
   * Game Files (put pck, wsp, bnk, wem files here)
-  * wwise-unpacker.exe (the unpacker, see [Building](#building))
+  * Tools (the unpacker, wwise-unpacker.exe)
   * Unpack to OGG.bat (run this after adding Wwise archives to get ogg files)
   * Unpack to WEM.bat (run this after adding Wwise archives to get wem files)
   * WEM to OGG.bat (run this after adding Wwise WEMs to get ogg files)
+
+Download the latest zip from the [Releases](../../releases) page and extract it anywhere, or [build it yourself](#building).
 
 You have to find pck, wsp, bnk etc. files containing game music, sfx, dialogues etc. and put them in the 'Game Files' folder. Keep in mind these are containers, inside each there could be either one or hundreds of audio files.
 
@@ -60,7 +62,11 @@ Install [Rust](https://rustup.rs), then run in this folder:
 cargo build --release
 ```
 
-The program is built to `target/release/wwise-unpacker` (`.exe` on Windows). The .bat files find it there, or you can copy it next to them.
+The program is built to `target/release/wwise-unpacker` (`.exe` on Windows). The .bat files look for it in the `Tools` folder first and then there.
+
+## Releases
+
+Pushing a version tag (e.g. `git tag v1.0.0 && git push origin v1.0.0`) makes GitHub Actions build the Windows exe and create a draft release with the ready-to-use zip. Check the draft on the Releases page and publish it. Keep the version in `Cargo.toml` in step with the tag, since `wwise-unpacker --version` shows it.
 
 ## Credits
 

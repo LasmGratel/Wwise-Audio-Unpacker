@@ -1,0 +1,34 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          rustup toolchain install stable --profile minimal
+          cargo build --release --locked
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $package = "Wwise-Audio-Unpacker"
+          New-Item -ItemType Directory "$package/Tools" | Out-Null
+          Copy-Item "target/release/wwise-unpacker.exe" "$package/Tools/"
+          Copy-Item -Recurse "Game Files", "Result" $package
+          Copy-Item "README.md", "Unpack to OGG.bat", "Unpack to WEM.bat", "WEM to OGG.bat" $package
+          Compress-Archive -Path $package -DestinationPath "$package-$env:GITHUB_REF_NAME.zip"
+
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$env:GITHUB_REF_NAME" "Wwise-Audio-Unpacker-$env:GITHUB_REF_NAME.zip" --draft --generate-notes --title "$env:GITHUB_REF_NAME"

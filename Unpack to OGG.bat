@@ -1,10 +1,10 @@
 @echo off
 cd /d "%~dp0"
 
-set "UNPACKER=wwise-unpacker.exe"
+set "UNPACKER=Tools\wwise-unpacker.exe"
 if not exist "%UNPACKER%" set "UNPACKER=target\release\wwise-unpacker.exe"
 if not exist "%UNPACKER%" (
-    echo wwise-unpacker.exe not found. Put it next to this file or build it with: cargo build --release
+    echo Tools\wwise-unpacker.exe not found. Download a release or build it with: cargo build --release
     pause
     exit /b 1
 )
