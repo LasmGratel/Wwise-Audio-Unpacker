@@ -1,7 +1,15 @@
-"Tools\quickbms.exe" "Tools\wavescan.bms" "Game Files" "Tools\Decoding"
-FOR %%b IN ("Game Files\*.BNK") DO ("Tools\bnkextr.exe" "%%b" & MOVE *.wem "Tools\Decoding")
-FOR %%c IN (Tools\Decoding\*.wem) DO ("Tools\ww2ogg.exe" "%%c" --pcb Tools\packed_codebooks_aoTuV_603.bin & DEL "%%c")
-FOR %%d IN (Tools\Decoding\*.OGG) DO ("Tools\revorb.exe" "%%d" & MOVE "%%d" "Result")
+@echo off
+cd /d "%~dp0"
+
+set "UNPACKER=wwise-unpacker.exe"
+if not exist "%UNPACKER%" set "UNPACKER=target\release\wwise-unpacker.exe"
+if not exist "%UNPACKER%" (
+    echo wwise-unpacker.exe not found. Put it next to this file or build it with: cargo build --release
+    pause
+    exit /b 1
+)
+
+"%UNPACKER%" unpack "Game Files" --output "Result"
 
 echo -------------------------------------------------------------
 echo Unpack finished! Files should be in the 'Result' folder
